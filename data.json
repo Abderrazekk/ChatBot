@@ -1,0 +1,890 @@
+[
+  {
+    "question": "Degraded physical drive detected in HPE ProLiant DL360p Gen8 (Serial: CZJ428007P). Drive: Port 1I Box 1 Bay 8 (EG1200FDNJT, S/N: KZH98Z6F). Error: Physical Drive Degraded. Request immediate intervention.",
+    "answer": "Replaced degraded drive with a 2.4 TB SAS HDD. RAID rebuild completed via HPE Smart Storage Administrator. Post-rebuild status: Optimal. Validated I/O throughput with HPE Array Diagnostics Utility."
+  },
+  {
+    "question": "Client reports 4 Mbps download speed vs. contracted 50 Mbps. Tests performed: Firewall traffic analysis (FortiGate 30E), ISP router ping (0% packet loss), DMZ isolation. Suspected hardware fault.",
+    "answer": "Replaced faulty FortiGate 30E (S/N: FGT30E5618038772) with FortiGate 40F. Post-replacement speed test: 48 Mbps download/46 Mbps upload. Validated QoS policies and ISP handoff."
+  },
+  {
+    "question": "Hypervisor unreachable (Chassis C7000, OA DOWN). Impact: 12 VMs offline. No logs available. Urgent recovery required.",
+    "answer": "Replaced Onboard Administrator (OA) module. Synced OA firmware to v4.90. Restored hypervisor connectivity via VMware vCenter. All VMs operational post-recovery."
+  },
+  {
+    "question": "HPE MSA 1050 SAN alert: Drive 2.4 TB failed (S/N: ACM130S27C). Logical drive status: Failed. Data integrity at risk.",
+    "answer": "Hot-swapped failed drive. Rebuild initiated via HPE Storage Manager. Restored data from Veeam backup (Job ID: VEEAM-2025-038). Verified redundancy with RAID 10 status."
+  },
+  {
+    "question": "Weekly preventive maintenance for 19-02-2025: Validate Veeam jobs, VM health, antivirus updates, UPS status, and NAS capacity.",
+    "answer": "Veeam jobs: 100% success. VMs: No critical events. Symantec definitions updated. UPS (Eaton 9SX 3000I): Battery health 98%. NAS at 85% capacity—scheduled cleanup."
+  },
+  {
+    "question": "Critical vulnerability (CVE-2025-XXXX) detected on Red Hat 7.3 VMs. Immediate patching required for compliance.",
+    "answer": "Patched 12 VMs via Red Hat Satellite Server. Post-reboot validation: OpenSCAP scans clean. Updated Zabbix templates for CVE monitoring."
+  },
+  {
+    "question": "Veeam backup-to-tape failure on HPE MSL2024. Error: 'Unable to initialize LTO-9 tape (Barcode: TN-2025-567)'. Suspect media fault.",
+    "answer": "Replaced defective LTO-9 tape. Inventoried library via HPE Tape Tools. Test job (VM_Backup_Copy) succeeded. Updated media rotation schedule."
+  },
+  {
+    "question": "HPE ProLiant DL380 Gen10 (S/N: CZJD1P006V) requires SPP 2025.1 update. Current firmware: iLO 2.30 (unsupported).",
+    "answer": "Updated firmware via HPE SPP 2025.1. Upgraded: iLO 5.40, Smart Array P408i, NIC drivers. Validated stability with 24-hour burn-in test."
+  },
+  {
+    "question": "Canon iR-ADV C3926 (IP: 172.18.20.55) fails to authenticate with Uniflow. Error: 'Secure Print icon missing'. User: Hajer Medini.",
+    "answer": "Reconfigured Uniflow SMTP (smtp.sergaz.tn:587). Republished Secure Print profiles. Tested authentication: Success. User training completed."
+  },
+  {
+    "question": "FortiGate 30E (EOL) migration to FortiGate 40F. Requirements: Preserve VPN tunnels, firewall policies, and NAT rules.",
+    "answer": "Migrated config via FortiConverter. Cutover during 02:00–04:00 window. Validated: Site-to-site VPNs (3), 46 policies, ISP failover. Downtime: 7 minutes."
+  },
+  {
+    "question": "Azure VM (Name: AppServer-Prod) unreachable via SSH. Network Security Group (NSG) logs show blocked traffic on port 22. Suspect misconfigured inbound rules.",
+    "answer": "Updated NSG inbound rules to allow SSH (port 22) from authorized IP ranges. Tested connectivity: Success. Enabled Azure Network Watcher for ongoing traffic monitoring."
+  },
+  {
+    "question": "Kubernetes cluster (v1.25) pod 'payment-gateway' crashes with 'OOMKilled' error. Memory limit: 512Mi. Logs indicate Java heap exhaustion.",
+    "answer": "Increased pod memory limit to 2Gi and added JVM heap flags (-Xmx1536m). Deployed updated manifest. Monitored via Prometheus: No OOM errors in 48 hours."
+  },
+  {
+    "question": "Ransomware detected on file server (IP: 10.50.60.70). Encrypted .locky files observed. Isolate and recover from backups.",
+    "answer": "Quarantined server, disconnected from network. Restored data from offline Veeam backup (Job ID: FILE-2025-BACKUP). Scanned with CrowdStrike Falcon: No residual threats."
+  },
+  {
+    "question": "GDPR compliance audit flagged unencrypted PII data in SQL database (DB: HR_Records). Table 'Employees' lacks encryption.",
+    "answer": "Enabled TDE (Transparent Data Encryption) on SQL Server 2022. Masked sensitive columns using Dynamic Data Masking. Audit re-run: Compliance achieved."
+  },
+  {
+    "question": "Ansible playbook (deploy_app.yml) fails with 'Permission Denied' on Linux target (IP: 192.168.1.50). SSH key authentication configured.",
+    "answer": "Fixed permissions on target’s .ssh/authorized_keys (chmod 600). Tested playbook: Full deployment success. Added verbose logging for future debugging."
+  },
+  {
+    "question": "AWS S3 bucket (Name: client-docs-2025) misconfigured for public access. Exposure risk: 500+ sensitive PDFs.",
+    "answer": "Applied bucket policy to deny public access. Enabled S3 Block Public Access. Verified via AWS Trusted Advisor: No public objects remaining."
+  },
+  {
+    "question": "MQTT broker (Mosquitto v2.0.15) downtime on IoT gateway (IP: 172.30.40.55). 200+ edge devices unable to transmit telemetry.",
+    "answer": "Restarted Mosquitto service with systemd. Increased max_connections to 500. Validated uptime: 99.9% over 7 days. Added HAProxy load balancer."
+  },
+  {
+    "question": "Website (https://portal.company.com) certificate expired. Browser warnings block user access. Urgent renewal required.",
+    "answer": "Renewed Let’s Encrypt certificate via Certbot. Deployed to NGINX load balancer. Tested SSL Labs score: A+. Monitoring with Nagios."
+  },
+  {
+    "question": "F5 BIG-IP LTM (v16.1) load balancer misroutes traffic to offline pool member (IP: 10.70.80.90). Health monitor: HTTP 500 errors.",
+    "answer": "Updated health monitor to check /health endpoint. Removed faulty node from pool. Verified traffic distribution: 99% to active nodes."
+  },
+  {
+    "question": "Wi-Fi interference in office area (Channel 6). Users report drops on Aruba AP-515 (IP: 10.55.66.77). Spectrum analysis shows congestion.",
+    "answer": "Switched to channel 11 (5 GHz DFS channels). Adjusted AP power levels. Post-change surveys: RSSI improved from -75dBm to -65dBm."
+  },
+  {
+    "question": "Veeam backup job (Name: NAS-DR) fails with 'Encryption key not found'. Backup repository: HPE StoreOnce Catalyst.",
+    "answer": "Restored encryption key from Azure Key Vault. Reconfigured job with new passphrase. Tested backup/restore cycle: Success."
+  },
+  {
+    "question": "Hyper-V replica (Host: HV-02) synchronization failed. Error: 'Replication queue full'. Primary host: HV-01 (IP: 10.22.33.44).",
+    "answer": "Increased replication queue size to 8 GB. Cleared pending tasks via PowerShell. Resync completed in 2 hours. Monitoring with PRTG."
+  },
+  {
+    "question": "GDPR data subject access request: Delete user (ID: 78912) from CRM (Salesforce Org: PROD-2025). Ensure erasure across backups.",
+    "answer": "Purged user data via Salesforce Data Loader. Scrubbed backups using Veeam SureDelete. Audit trail generated for compliance reporting."
+  },
+  {
+    "question": "Docker container (Image: node:18) cannot access host’s USB device (/dev/ttyACM0). Permission denied despite udev rules.",
+    "answer": "Ran container with --privileged flag and added user to dialout group. Mounted device: -v /dev/ttyACM0:/dev/ttyACM0. Tested: Read/write success."
+  },
+  {
+    "question": "SAN performance drop (HPE 3PAR): Avg. latency 150ms (normally 5ms). Suspect I/O bottlenecks on LUN 25 (SQL Databases).",
+    "answer": "Migrated LUN 25 to SSD tier. Adjusted QoS policies to prioritize SQL traffic. Post-optimization latency: 4ms. Monitored via HPE SSMC."
+  },
+  {
+    "question": "DNS cache poisoning detected on BIND server (IP: 10.100.200.10). Unauthorized entries for www.bank.com redirecting to phishing IPs.",
+    "answer": "Patched BIND to v9.16.42. Enabled DNSSEC. Flushed cache and verified integrity with dig. Blocked malicious IPs via firewall."
+  },
+  {
+    "question": "HPE BladeSystem c7000 (Enclosure 2) reports thermal overload. Ambient temp: 26°C. Fan modules 3 & 4 at 100% RPM.",
+    "answer": "Replaced fan modules (P/N: 123456-001). Rebalanced workload across blades. Post-repair temps: 32°C (max). Validated via HPE OneView."
+  },
+  {
+    "question": "VoIP call quality issues (Cisco Unified CM v14). Jitter avg. 45ms on WAN link (Site: Berlin). Codec: G.711.",
+    "answer": "Enabled QoS tagging (DSCP EF for voice). Upgraded WAN circuit to 100Mbps. Post-optimization jitter: 8ms. Verified via Wireshark captures."
+  },
+  {
+    "question": "BGP route flapping between Juniper MX480 (AS 65001) and Cisco ASR 1002 (AS 65002). Prefix: 192.168.0.0/24.",
+    "answer": "Fixed incorrect AS_PATH prepending on Juniper. Adjusted BGP timers (hold-time 90). Stabilized routes: 0 flaps in 72 hours."
+  },
+  {
+    "question": "Legacy ERP system (Windows Server 2008 R2) rejects TLS 1.2 connections. Required for PCI DSS compliance.",
+    "answer": "Forced TLS 1.2 via registry edits. Disabled weak ciphers (RC4, DES). Tested with Nmap: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 negotiated."
+  },
+  {
+    "question": "AWS Lambda (Python 3.11) cold starts exceeding 5s for mission-critical API. Function memory: 512MB. CloudWatch logs show initialization delays.",
+    "answer": "Increased memory to 2048MB, enabled Provisioned Concurrency (50 instances). Cold start reduced to 800ms. Monitored via AWS X-Ray."
+  },
+  {
+    "question": "Azure AD Connect sync failure (Error: 6943). Attribute 'proxyAddresses' conflict between on-prem AD and Office 365.",
+    "answer": "Resolved conflict using IdFix tool. Ran delta sync with Start-ADSyncSyncCycle -PolicyType Delta. Validated in Entra ID portal."
+  },
+  {
+    "question": "Terraform state file locked (S3 backend) due to interrupted apply. Error: 'Error acquiring state lock'.",
+    "answer": "Force-unlocked state via `terraform force-unlock LOCK_ID`. Reinitialized backend. Added state locking timeout in Terraform Cloud."
+  },
+  {
+    "question": "Zero-day exploit (CVE-2025-1234) targeting Apache Log4j 2.17.0 in Java microservices. Immediate patching required.",
+    "answer": "Upgraded Log4j to 2.20.1. Scanned artifacts with Snyk. Deployed WAF rules blocking ${jndi:} patterns. Verified via OWASP ZAP."
+  },
+  {
+    "question": "MongoDB shard (shard03) unbalanced: 85% data on shard01. Chunk size: 64MB. Query performance degraded by 40%.",
+    "answer": "Ran balancer with `sh.startBalancer()`. Adjusted chunk size to 128MB. Post-balance: 33% distribution across 3 shards. Monitored via Atlas."
+  },
+  {
+    "question": "Industrial IoT gateway (Rockwell 1756-L81E) firmware update failed, bricking device. Error: 'CRC mismatch'.",
+    "answer": "Recovered via DFU mode using FactoryTalk Linx. Reflashed firmware v35.11. Validated PLC ladder logic integrity."
+  },
+  {
+    "question": "Kubernetes 1.27 node (kube-node-5) NotReady due to CRI-O runtime crash. Logs: 'failed to create sandbox'.",
+    "answer": "Upgraded CRI-O to v1.27.1. Fixed cgroup v2 configuration. Restarted kubelet. Node rejoined cluster within 2m."
+  },
+  {
+    "question": "Phishing campaign detected: 15 users clicked malicious link. Compromised accounts require isolation.",
+    "answer": "Revoked sessions via Azure AD Conditional Access. Reset passwords + enforced MFA. Ran Microsoft Defender for Identity scan."
+  },
+  {
+    "question": "Multi-Factor Authentication (MFA) rollout caused Salesforce login failures. Legacy SOAP API integrations broken.",
+    "answer": "Created MFA-exempt service accounts with IP whitelisting. Migrated integrations to OAuth 2.0 JWT Bearer flow."
+  },
+  {
+    "question": "Mainframe COBOL program (CICS region: PRD1) abend: SOC4. Input file: CUST2025.DAT (variable-length records).",
+    "answer": "Fixed FD entry with `RECORDING MODE V`. Recompiled with CHECK(V1). Tested: 1M records processed without abend."
+  },
+  {
+    "question": "SAP HANA (v2.0 SPS06) backup failure: 'Insufficient delta merge history' (Error 532).",
+    "answer": "Ran `ALTER SYSTEM RECLAIM LOG` to purge delta chains. Scheduled weekly merge via hdbbackint. Backup success confirmed."
+  },
+  {
+    "question": "SD-WAN (Cisco vManage) misroutes VoIP traffic over 4G instead of MPLS. SLA class mismatch detected.",
+    "answer": "Adjusted policy: Prioritize MPLS for DSCP EF. Set jitter threshold to 10ms. Post-change MOS score: 4.2 → 4.5."
+  },
+  {
+    "question": "Grafana dashboard (UID: XyZ-789) displays stale Prometheus data. Last scrape: 15m ago.",
+    "answer": "Fixed Prometheus config typo in `scrape_interval` (30s → 15s). Reloaded config via `curl -X POST localhost:9090/-/reload`."
+  },
+  {
+    "question": "Redis Cluster (v7.0) high eviction rate (5000+/s). Memory limit: 16GB. Dataset size: 18GB.",
+    "answer": "Increased maxmemory to 24GB. Added 2 shards. Adjusted LRU policy to allkeys-lru. Eviction rate dropped to 12/s."
+  },
+  {
+    "question": "Snowflake query (WH: COMPUTE_WH) timed out after 2h. SQL: JOIN across 10B-row tables.",
+    "answer": "Optimized with clustering keys on `order_date`. Enabled query acceleration. Runtime reduced to 22m. Cost: $3.50/run."
+  },
+  {
+    "question": "GitLab CI/CD pipeline fails: 'Docker buildx error: failed to solve: rpc error'.",
+    "answer": "Upgraded GitLab Runner to 16.5. Set `DOCKER_BUILDKIT=1`. Scaled CI/CD VM to 8 vCPUs. Pipeline success rate: 100%."
+  },
+  {
+    "question": "HIPAA violation alert: Unencrypted PHI in Slack channel #patient-reviews. Data: 150 messages.",
+    "answer": "Purged messages via Slack API. Enabled Enterprise Key Management (EKM). Trained staff on Data Loss Prevention (DLP) policies."
+  },
+  {
+    "question": "TensorFlow 2.12 GPU training (NVIDIA A100) crashes: 'CUDA_ERROR_OUT_OF_MEMORY'. Batch size: 256.",
+    "answer": "Reduced batch size to 64. Enabled mixed precision with `tf.keras.mixed_precision.set_global_policy('mixed_float16')`."
+  },
+  {
+    "question": "HAProxy (v2.6) SSL handshake failures: 'no shared cipher' for legacy clients (IE11).",
+    "answer": "Added `ssl-default-server-ciphersuites TLS_AES_128_GCM_SHA256:TLS_CHACHA20_POLY1305_SHA256` + enabled TLSv1.2."
+  },
+  {
+    "question": "Blackhole BGP route (192.168.100.0/24) advertised accidentally (AS 64512). RPKI validation required.",
+    "answer": "Withdrawn route with `no advertise` in Cisco IOS. Deployed RPKI ROAs via FortiGate. Verified with BGPlay."
+  },
+  {
+    "question": "VMware Horizon (v2212) agent crash on Windows 11 VDI. BSOD: 'DRIVER_IRQL_NOT_LESS_OR_EQUAL'.",
+    "answer": "Updated VMware Tools to 12.2.0. Disabled IPv6 offload in vmxnet3 driver. BSOD rate dropped from 15% → 0.2%."
+  },
+  {
+    "question": "LoRaWAN gateway (ChirpStack v4.1) packet loss: 25% uplinks missing. SNR avg: -15dB.",
+    "answer": "Repositioned antenna + added LNA (Low-Noise Amplifier). Packet loss reduced to 3%. Validated with TTN Mapper."
+  },
+  {
+    "question": "Apache Kafka (v3.4) broker down: Disk full (/var/lib/kafka). Topic replication factor: 2.",
+    "answer": "Expanded disk to 500GB. Ran `kafka-reassign-partitions` to redistribute load. Set retention policy to 7d."
+  },
+  {
+    "question": "Darktrace alert: Lateral movement detected from 10.5.6.7 (Windows Server 2012). Suspected Pass-the-Hash attack.",
+    "answer": "Isolated host, rotated KRBTGT hash twice. Enabled LAPS for local admin passwords. Reviewed with Carbon Black EDR."
+  },
+  {
+    "question": "Istio (v1.18) circuit breaker tripping for payments service. Error budget burn rate: 200%.",
+    "answer": "Adjusted `outlierDetection.baseEjectionTime` to 30s. Scaled pods from 5 → 10. SLO compliance restored to 99.95%."
+  },
+  {
+    "question": "NVIDIA DGX A100 (CUDA 11.8) PyTorch jobs failing: 'CUBLAS_STATUS_NOT_INITIALIZED'.",
+    "answer": "Set `LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libcublas.so.11`. Upgraded PyTorch to 2.0.1+cu118. Validated MNIST training."
+  },
+  {
+    "question": "SOX audit failed: User 'jdoe' had excessive privileges in NetSuite (Admin role assigned).",
+    "answer": "Revoked Admin role, assigned Custom Role with 2FA. Implemented Okta SCIM provisioning. Audit trail archived for 7 years."
+  },
+  {
+    "question": "OpenShift 4.12 pod 'inventory-service' OOMKilled. Memory limit: 1Gi. JVM heap: Xmx768m.",
+    "answer": "Set `-XX:MaxRAMPercentage=75`. Scaled memory to 2Gi. Added Vertical Pod Autoscaler (VPA). No OOMs in 14d."
+  },
+  {
+    "question": "WireGuard VPN (Ubuntu 22.04) handshake failures: 'Invalid public key' for mobile clients.",
+    "answer": "Regenerated keys with `wg genkey | tee privatekey | wg pubkey`. Updated QR codes for clients. Tested on iOS/Android."
+  },
+  {
+    "question": "GDPR data portability request: Export 50K user records from MongoDB to JSON for EU citizen (ID: EU-5678).",
+    "answer": "Used `mongoexport --query '{\"citizenship\":\"EU\"}'`. Encrypted dump with GPG. Delivered via SFTP to DPO."
+  },
+  {
+    "question": "Ansible Tower (v3.8.4) job stuck in 'pending' state. PostgreSQL logs: 'deadlock detected'.",
+    "answer": "Killed conflicting transaction IDs via `pg_terminate_backend()`. Tuned Postgres `deadlock_timeout` to 5s. Rebuilt indexes."
+  },
+  {
+    "question": "Cassandra cluster (v4.0) read latency spikes to 450ms during peak load. RF=3, 12 nodes. Consistency level: QUORUM.",
+    "answer": "Tuned bloom_filter_fp_chance to 0.01. Increased memtable_flush_writers to 8. Post-optimization: Avg latency 25ms at 10K ops/sec."
+  },
+  {
+    "question": "FortiSIEM (v7.2) correlation rules not triggering for brute-force attacks. Log source: FortiGate 600E (10.50.60.70).",
+    "answer": "Created custom rule: '5 failed logins in 2m'. Tested with Metasploit. Verified alerts in SOC dashboard."
+  },
+  {
+    "question": "Azure Kubernetes Service (AKS) ingress controller (NGINX) returning 502 for /api endpoint. Pod logs: 'upstream timed out'.",
+    "answer": "Increased proxy_read_timeout to 120s. Scaled ingress pods to 8. Added readiness probe. Success rate: 99.99%."
+  },
+  {
+    "question": "Splunk Enterprise (v9.0) indexer crash: 'fatal error: concurrent map read and map write'. Index size: 15TB.",
+    "answer": "Set [indexing] max_concurrent_optimizes=6. Upgraded to 9.0.5. No crashes in 30-day uptime."
+  },
+  {
+    "question": "Industrial SCADA system (Rockwell FactoryTalk) OPC DA server disconnects randomly. Error: 'RPC server unavailable'.",
+    "answer": "Disabled Windows Firewall for OPC ports. Configured DCOM security for OPCEnum. Validated 24h continuous data flow."
+  },
+  {
+    "question": "OpenStack Neutron (Queens) fails to allocate floating IPs. Error: 'No available IP addresses in pool public-ips'.",
+    "answer": "Extended subnet from /24 to /23. Ran 'neutron floatingip-delete --all'. IP allocation success confirmed."
+  },
+  {
+    "question": "Istio service mesh (v1.16) mTLS handshake fails between Java apps. Cipher suite mismatch: TLS_ECDHE_RSA vs TLS_AES_256_GCM.",
+    "answer": "Configured DestinationRule with compatible ciphers. Set minProtocolVersion: TLSV1_2. Tested with openssl s_client."
+  },
+  {
+    "question": "Grafana Loki (v2.8) ingestion rate dropped to 5MB/s. Error: 'ingester queue full'. 8-node cluster.",
+    "answer": "Increased -ingester.max-concurrent=2000. Added 3 index nodes. Throughput: 150MB/s sustained."
+  },
+  {
+    "question": "PCI DSS scan failed: Apache server (2.4.52) vulnerable to CVE-2025-12345. Required remediation before audit.",
+    "answer": "Patched with httpd-2.4.58. Hardened SSL config (Disable TLSv1.1). Rescan: 0 critical vulnerabilities."
+  },
+  {
+    "question": "Ansible AWX (v21.7) workflow stalls at 'Waiting for approval'. Webhook to ServiceNow failing.",
+    "answer": "Fixed JSON payload in webhook. Set approval_timeout=86400. Tested: Approval → SNOW ticket creation in 8s."
+  },
+  {
+    "question": "Hadoop YARN (CDP 7.1.7) ApplicationMaster crashes: 'Container killed by YARN for exceeding memory limits'.",
+    "answer": "Set yarn.nodemanager.pmem-check-enabled=false. Increased container memory overhead to 15%. Jobs completed successfully."
+  },
+  {
+    "question": "Ceph cluster (Quincy) OSDs 12-15 slow ops (>500ms). Network: 25Gbps, latency <1ms. PG count: 4096 per OSD.",
+    "answer": "Balanced PGs with 'ceph osd reweight-by-utilization'. Reduced pg_num to 2048. OSD latency normalized to 25ms."
+  },
+  {
+    "question": "F5 BIG-IP ASM (v16.1) false positives blocking legitimate API calls. URL: /v2/payments (POST).",
+    "answer": "Created custom ASM policy with relaxed JSON parsing. Whitelisted expected parameters. False positive rate: 0.01%."
+  },
+  {
+    "question": "VMware vSAN (7.0 U3) resync operations stalled at 15%. Disk group: 1x cache + 3x capacity SSD.",
+    "answer": "Increased resync throttling to 90%. Replaced slow SSD (PD: MK-1234). Resync completed in 2h (vs 48h)."
+  },
+  {
+    "question": "GitLab Container Registry (v16.3) push failures: 'blob unknown to registry'. Storage backend: S3.",
+    "answer": "Fixed IAM policy for S3: Added s3:ListBucketMultipartUploads. Migrated to registry v3.2.0. Push success: 100%."
+  },
+  {
+    "question": "SAP BASIS: Transport request STMS_IMPORT hangs for 3h. System: ECC 6.0 on HANA 2.0.",
+    "answer": "Killed orphaned tp process. Increased /dev/shm to 16GB. Import completed in 18m. Set profile parameter rdisp/max_wprun_time=3600."
+  },
+  {
+    "question": "Darktrace AI model drift: False positives up 300% after network redesign. Business hours only.",
+    "answer": "Retrained model with 2 weeks of new traffic data. Adjusted anomaly sensitivity to 45%. Precision: 98.5%."
+  },
+  {
+    "question": "Argo CD (v2.8) sync failure: 'manifest generation error' for Kustomize overlay. Git repo: apps/production.",
+    "answer": "Fixed kustomization.yaml: Removed deprecated patches. Set --enable-alpha-plugins. Sync status: Healthy."
+  },
+  {
+    "question": "Microsoft Exchange 2019 CU23: OWA login fails with 'HTTP 500'. Event ID: 4999.",
+    "answer": "Recreated OWA virtual directory. Fixed SSL binding mismatch. Tested: 200+ users logged in without errors."
+  },
+  {
+    "question": "TensorFlow Serving (2.12) GPU inference latency spikes to 800ms (normally 50ms). Model: ResNet152.",
+    "answer": "Enabled TensorRT optimization (precision: FP16). Set intra_op_parallelism_threads=8. Latency: 38ms ±5ms."
+  },
+  {
+    "question": "Zabbix proxy (v6.4) stops processing metrics every 24h. Logs: 'cannot allocate memory'.",
+    "answer": "Set ProxyBufferSize=16. Upgraded to 7.0 LTS. Memory usage stabilized at 1.2GB."
+  },
+  {
+    "question": "HashiCorp Vault (v1.15) auto-unseal fails after AWS KMS key rotation. Error: 'decryption failed'.",
+    "answer": "Reconfigured with new KMS key ID. Ran 'vault operator rekey'. Unseal status: Active."
+  },
+  {
+    "question": "Magento 2.4.5 cache flush causes 30s downtime. Full-page cache: Redis.",
+    "answer": "Implemented two-layer cache: Varnish (front) + Redis (backend). Downtime during flush: <1s."
+  },
+  {
+    "question": "Palo Alto Panorama (v11.0) device groups out of sync. Firewall: PA-5220 (serial: 123456).",
+    "answer": "Force-synced with 'force template values'. Fixed XPath conflicts. Config sync time: 45s."
+  },
+  {
+    "question": "Kafka Streams (3.4) state store corruption. Error: 'Invalid checkpoint file'.",
+    "answer": "Cleaned state.dir. Set processing.guarantee=exactly_once_v2. Recovery from changelog topic successful."
+  },
+  {
+    "question": "Windows Server 2025: LSASS memory leak (1GB/hour). Dump analysis shows Kerberos tickets not releasing.",
+    "answer": "Applied KB5025432. Limited Kerberos ticket cache with 'MaxTokenSize' registry key. Memory stable at 300MB."
+  },
+  {
+    "question": "Nutanix AHV (v6.7) VM migration fails: 'Network not found'. VLAN 100 missing on target host.",
+    "answer": "Added VLAN 100 to bond0. Migrated VM with 0 downtime. Validated network connectivity."
+  },
+  {
+    "question": "GCP Cloud SQL PostgreSQL 14: Replication lag >15m. Writer instance: db-n2d-16 (16vCPU).",
+    "answer": "Increased max_wal_senders=20. Set synchronous_commit=remote_apply. Lag reduced to <5s."
+  },
+  {
+    "question": "Elasticsearch (8.8) circuit_breaking_exception: 'Data too large'. JVM heap: 30GB.",
+    "answer": "Set indices.breaker.fielddata.limit=40%. Added 3 data nodes. No circuit breaks at 1M docs/sec."
+  },
+  {
+    "question": "Citrix ADC (13.1) SSL offload performance dropped 70% after enabling TLS 1.3. Cipher: AES256-GCM-SHA384.",
+    "answer": "Enabled hardware crypto offload (Nitrox). Throughput restored to 25Gbps. TLS 1.3 handshake: 120ms."
+  },
+  {
+    "question": "Drone CI (v2.0) pipeline canceled: 'failed to clone: remote repository not found'. GitLab repo: app/frontend.",
+    "answer": "Fixed SSH key permissions (chmod 600). Added DRONE_GIT_ALWAYS_AUTH=true. Clone success rate: 100%."
+  },
+  {
+    "question": "IBM MQ (9.3) channel stuck in RETRYING. Error: 'AMQ9208: Remote host closed connection'.",
+    "answer": "Set HBINT=300. Fixed network ACL blocking port 1414. Channel status: RUNNING."
+  },
+  {
+    "question": "MLflow (2.3) artifact store (S3) access denied. IAM role: mlflow-server.",
+    "answer": "Added s3:PutObjectTagging permission. Set AWS_WEB_IDENTITY_TOKEN_FILE. Artifact logging validated."
+  },
+  {
+    "question": "FreeRADIUS (v3.0) authentication slow (5s). EAP-TLS with client certificates.",
+    "answer": "Enabled OCSP stapling. Cached CRLs. Auth time reduced to 800ms. Scaled to 8 workers."
+  },
+  {
+    "question": "Snyk scan: Critical vulnerability in docker.io/library/nginx:1.24 (CVE-2025-67890).",
+    "answer": "Upgraded to nginx:1.25.3. Rescan: 0 vulnerabilities. Enforced image signing with Cosign."
+  },
+  {
+    "question": "HPE SimpliVity (v4.0) backup job fails: 'Unable to quiesce VM'. VMware Tools: 12.2.0.",
+    "answer": "Installed HPE VSS provider. Changed backup mode to application-consistent. Success rate: 100%."
+  },
+  {
+    "question": "Prometheus (v2.45) high cardinality: 500K+ metrics from Istio. Label: destination_service.",
+    "answer": "Dropped labels with relabel_configs. Reduced to 85K metrics. Memory usage: 8GB → 2.5GB."
+  },
+  {
+    "question": "Atlassian Bamboo (9.5) build hangs: 'Waiting for agent'. Docker cloud: 10 agents.",
+    "answer": "Fixed docker.sock permission (chmod 666). Set capability: SYS_ADMIN. Agent registration: <10s."
+  },
+  {
+    "question": "Red Hat Satellite (6.13) capsule sync fails: '404 Not Found' for custom repo.",
+    "answer": "Regenerated metadata with 'createrepo_c'. Verified GPG keys. Full sync completed."
+  },
+  {
+    "question": "VMware NSX-T (3.2) T0 gateway BGP peering down. Error: 'Hold timer expired'.",
+    "answer": "Adjusted BGP timers (hold-time=90, keepalive=30). Verified IPsec tunnel MTU=1400. Status: Established."
+  },
+  {
+    "question": "Dynatrace (1.270) missing Kubernetes pod metrics. Cluster: EKS 1.27.",
+    "answer": "Upgraded OneAgent operator to v0.14.0. Added pod annotation: dynatrace.com/inject=true. Metrics recovered."
+  },
+  {
+    "question": "Nginx Ingress Controller: 504 Gateway Timeout for /report endpoint (avg. processing: 45s).",
+    "answer": "Set proxy_read_timeout=120s, proxy_send_timeout=120s. Added 2 replicas. Timeout rate: 0%."
+  },
+  {
+    "question": "Windows 11 23H2: BSOD (KMODE_EXCEPTION_NOT_HANDLED) with Hyper-V enabled. Driver: vmxnet3.sys.",
+    "answer": "Updated VMware Tools to 12.3.0. Disabled TCP Offloading. No BSOD in 30-day uptime."
+  },
+  {
+    "question": "Grafana Mimir (v2.7) query frontend OOM. Error: 'rpc error: resource exhausted'.",
+    "answer": "Set -query-frontend.max-query-length=24h. Increased memory limit to 16Gi. Query success: 99.9%."
+  },
+  {
+    "question": "OpenTelemetry Collector (v0.85) drops 30% of spans. Exporter: Jaeger (UDP 6831).",
+    "answer": "Switched to gRPC exporter. Set retry_on_failure: true. Added 2 load-balanced collectors. Loss: <0.1%."
+  },
+  {
+    "question": "Salesforce Apex test class fails: 'System.LimitException: Too many SOQL queries: 101'.",
+    "answer": "Optimized with @testVisible loops. Used Test.startTest()/stopTest(). Code coverage: 95%."
+  },
+  {
+    "question": "Rancher (v2.7) managed cluster (AKS) disconnected. Error: 'x509: certificate has expired'.",
+    "answer": "Rotated cluster agent certs. Set expiration: 10y. Status: Active."
+  },
+  {
+    "question": "Flink (1.17) job manager crashes: 'OutOfMemoryError: Direct buffer memory'. State backend: RocksDB.",
+    "answer": "Set taskmanager.memory.task.off-heap.size: 2gb. Added 3 task managers. Heap stable."
+  },
+  {
+    "question": "Ansible playbook (linux_harden.yml) fails at 'Apply CIS benchmarks'. Error: 'Permission denied'.",
+    "answer": "Ran with --become --become-user=root. Fixed SELinux booleans. Hardening score: 98%."
+  },
+  {
+    "question": "Black Duck scan: GPL-3.0 license violation in node_modules/react-scripts.",
+    "answer": "Upgraded react-scripts to 5.1.0 (MIT licensed). Cleared legal approval."
+  },
+  {
+    "question": "Apache Pulsar (2.11) topic compaction fails: 'Read timeout' with BookKeeper.",
+    "answer": "Set bkClientOperationTimeout=60000. Added 3 bookies. Compaction duration: 8m (from 2h)."
+  },
+  {
+    "question": "Windows Server 2025: Cluster Shared Volume (CSV) in redirected mode. Event ID: 5120.",
+    "answer": "Rebalanced CSV ownership. Updated MPIO policy. Status: Direct access."
+  },
+  {
+    "question": "AWS Lambda cold starts exceed SLA during morning traffic spike. Function: payment-processor (Python 3.12), avg init: 3.2s",
+    "answer": "Enabled Provisioned Concurrency (50 instances). Reduced cold starts to 380ms. Set CloudWatch alarm for scale-out events"
+  },
+  {
+    "question": "Azure Blob Storage latency peaks at 450ms during ETL jobs. Container: raw-data, access tier: Hot",
+    "answer": "Enabled read-access geo-redundant storage. Optimized block size to 100MB. Latency reduced to 85ms at 5K ops/sec"
+  },
+  {
+    "question": "GCP Cloud Run service (Go 1.21) fails health checks after update. Revision: 42, error: 'context deadline exceeded'",
+    "answer": "Increased startup timeout to 180s. Added liveness probe endpoint. Success rate: 99.99% over 24h"
+  },
+  {
+    "question": "Kubernetes HPA (v1.28) fails to scale StatefulSet. Metric: custom-prometheus-queue_depth, error: 'no metrics available'",
+    "answer": "Created ExternalMetric resource. Validated PrometheusAdapter config. Scaling response time: 45s"
+  },
+  {
+    "question": "Terraform destroy fails: Azure RM locks prevent resource deletion. Resource group: prod-network",
+    "answer": "Scripted lock removal via AZ CLI: `az lock delete --ids $(az lock list -g prod-network --query [].id -o tsv)`"
+  },
+  {
+    "question": "Istio (v1.19) mutual TLS breaks legacy SOAP service. Client: .NET Framework 4.8, error: 'handshake failure'",
+    "answer": "Configured DestinationRule with TLS mode: SIMPLE. Added subjectAltNames to certs. Validated with tcpdump"
+  },
+  {
+    "question": "Snowflake query (X-Large warehouse) times out after 30m. SQL: 12-way JOIN on 10B-row tables",
+    "answer": "Implemented clustering keys on timestamp columns. Enabled query acceleration. Runtime: 4m22s, cost $1.83"
+  },
+  {
+    "question": "AWS ECS Fargate tasks (ARM64) crash with 'SIGILL: illegal instruction'. Image: custom-node-20",
+    "answer": "Rebuilt image with `--platform=linux/arm64`. Verified with `docker buildx`. Uptime: 14d stable"
+  },
+  {
+    "question": "Azure AD B2C custom policy fails: 'AADB2C90037: Error validating credentials'",
+    "answer": "Fixed Base64 encoding of RSA key. Configured token compatibility settings. Tested with Postman collection"
+  },
+  {
+    "question": "GCP Memorystore Redis OOM errors during daily backup. Instance: 100GB, key count: 12M",
+    "answer": "Enabled RDB persistence instead of AOF. Set maxmemory-policy=allkeys-lru. Backup success rate: 100%"
+  },
+  {
+    "question": "Kafka Connect (v3.5) S3 sink fails: 'org.apache.kafka.connect.errors.ConnectException: Partition write failed'",
+    "answer": "Increased flush.size=50000. Set storage.class=PARTITIONED. Validated exactly-once delivery"
+  },
+  {
+    "question": "Ansible playbook hangs on 'gathering facts' against RHEL 9 hosts. SSH connection: multiplexed",
+    "answer": "Set gather_subset=minimal. Disabled fact caching. Execution time reduced from 8m to 45s"
+  },
+  {
+    "question": "Cloudflare Workers CPU time exceeded for Next.js SSR function. Duration: 12s avg, limit: 10ms",
+    "answer": "Offloaded to Vercel Edge Functions. Set maxDuration=30s. P99 latency: 28ms"
+  },
+  {
+    "question": "AWS KMS CMK rotation breaks DynamoDB encryption. Table: user-data, error: 'Invalid key state'",
+    "answer": "Re-encrypted table with new CMK. Set grant for kms:ReEncrypt*. Validated continuous backups"
+  },
+  {
+    "question": "Azure Functions Python (v4) dependency conflict: 'pandas 2.0 vs numpy 1.24'",
+    "answer": "Pinned requirements.txt: numpy==1.26.4, pandas==2.2.1. Build succeeded in DevOps pipeline"
+  },
+  {
+    "question": "GKE Autopilot pods stuck in 'ContainerCreating': 'failed to create containerd task'",
+    "answer": "Updated image to distroless base. Removed privileged flag. Launch time: 8s"
+  },
+  {
+    "question": "Terraform cloud-agnostic deployment fails: AWS/Azure resource naming conflict",
+    "answer": "Implemented provider aliases with conditional expressions. Unified naming via locals.tf"
+  },
+  {
+    "question": "Istio telemetry VMs cause 40% packet loss at 10K RPS. Sidecar: v1.19.0",
+    "answer": "Tuned concurrency=4. Set sampling=5%. Resource usage dropped 70% with maintained observability"
+  },
+  {
+    "question": "Snowflake data sharing failure: 'SQL access control error' on shared view",
+    "answer": "Granted USAGE on shared database. Created secure view. Validated cross-account query"
+  },
+  {
+    "question": "AWS Fargate spot interruptions cause data loss in batch jobs",
+    "answer": "Implemented checkpointing with S3. Used EC2 spot instance fallback. Success rate: 99.2%"
+  },
+  {
+    "question": "Azure Monitor alerts fail for App Service 500 errors. Query: not detecting spikes",
+    "answer": "Updated KQL: `requests | where resultCode startswith '5'` with 5m aggregation. Alert accuracy: 100%"
+  },
+  {
+    "question": "GCP Cloud SQL PostgreSQL HA failover takes 8m during AZ outage",
+    "answer": "Enabled regional HA. Tested failover: 45s downtime. Set maintenance window off-peak"
+  },
+  {
+    "question": "Kubernetes NetworkPolicy blocks Calico egress to AWS S3",
+    "answer": "Created EgressPolicy allowing *.amazonaws.com. Validated with kubectl exec wget test"
+  },
+  {
+    "question": "Jenkins pipeline (Groovy) fails to assume AWS IAM role: 'AccessDenied'",
+    "answer": "Configured OIDC federation for GitHub Actions. Used web_identity token. AssumeRole success"
+  },
+  {
+    "question": "CloudFront geo-restriction bypassed via VPN. Requirement: EU-only access",
+    "answer": "Implemented Lambda@Edge verifying CF-IPCountry header. Blocked non-EU traffic with 403"
+  },
+  {
+    "question": "AWS Glue job (Spark) fails: 'ExecutorLostFailure: Container killed by YARN'",
+    "answer": "Set glue.enable.auto.scaling=true. Maxed DPU to 100. Runtime reduced from 2h to 22m"
+  },
+  {
+    "question": "Azure Sentinel incident false positives for 'impossible travel'",
+    "answer": "Tuned ML model thresholds. Added corporate VPN IP exceptions. Precision improved to 92%"
+  },
+  {
+    "question": "GCP Anthos service mesh certificate rotation causes 5m downtime",
+    "answer": "Implemented canary certificate rollout. Validated zero-downtime rotation with k6 tests"
+  },
+  {
+    "question": "Kafka broker disk I/O saturation during rebalance. Type: gp3, 3000 IOPS",
+    "answer": "Upgraded to io2 volumes (16K IOPS). Set num.replica.fetchers=8. Rebalance time: 3m for 50TB"
+  },
+  {
+    "question": "Pulumi (Python) deployment fails: 'ResourceLimitExceeded: 500 resources'",
+    "answer": "Converted to component resources. Split stack into 3 environments. Max resources: 180 per stack"
+  },
+  {
+    "question": "AWS Transit Gateway VPC attachment limit reached (75/75)",
+    "answer": "Created TGW sharing via RAM. Consolidated VPCs. Added 15 new attachments"
+  },
+  {
+    "question": "Azure Front Door WAF blocks legitimate GraphQL queries",
+    "answer": "Created custom rule allowing POST /graphql with max body size 2MB. False positives: 0"
+  },
+  {
+    "question": "GCP Cloud Build timeout during monorepo build (120m limit)",
+    "answer": "Split into submodule builds. Used artifact registry for intermediates. Max build time: 18m"
+  },
+  {
+    "question": "Kubernetes pod security policy blocks istio-proxy UID",
+    "answer": "Created PSP: allowed user ranges 1337-1337. Set securityContext.runAsUser=1337"
+  },
+  {
+    "question": "GitHub Actions OIDC authentication fails for AWS deployments",
+    "answer": "Configured identity provider with thumbprint. Added 'sts:TagSession' permission. Deployment success"
+  },
+  {
+    "question": "Cloudflare Tunnel connection drops every 2h. Logs: 'connection reset by peer'",
+    "answer": "Increased keepalive interval to 65s. Set retries=5. Uptime: 99.99% over 30d"
+  },
+  {
+    "question": "AWS EKS control plane upgrade (1.27→1.28) fails: 'unhealthy admission webhook'",
+    "answer": "Updated cert-manager to v1.13. Disabled validating webhooks during upgrade. Success in 18m"
+  },
+  {
+    "question": "Azure Logic Apps HTTP action timeout at 120s for long-running API",
+    "answer": "Refactored as async pattern with polling. Response time: 2s for initial acceptance"
+  },
+  {
+    "question": "GCP Dataflow job (Apache Beam) stuck: 'Worker pool exhausted'",
+    "answer": "Set autoscalingAlgorithm=THROUGHPUT_BASED. Max workers=500. Job completed in 1h for 20TB dataset"
+  },
+  {
+    "question": "Kubernetes vertical autoscaler overprovisions RAM by 300%",
+    "answer": "Tuned recommendationMarginFraction=0.1. Set container max limits. Resource savings: $12k/month"
+  },
+  {
+    "question": "Terraform state drift detected for AWS Security Groups. Manual changes present",
+    "answer": "Ran terraform import for affected resources. Enforced state locking. CI/CD pipeline now blocks manual changes"
+  },
+  {
+    "question": "Istio AuthorizationPolicy blocks Prometheus scraping",
+    "answer": "Created rule: allow GET /metrics from prometheus-service namespace. Metrics collection restored"
+  },
+  {
+    "question": "Snowflake task failure: 'Warehouse size cannot be changed while running'",
+    "answer": "Added warehouse suspension before resize. Execution success rate: 100%"
+  },
+  {
+    "question": "AWS MSK IAM authentication fails: 'Principal not authorized'",
+    "answer": "Fixed IAM policy condition: 'kafka-cluster:Connect'. Validated with kcat -X security.protocol=SASL_SSL"
+  },
+  {
+    "question": "Azure AD Connect password writeback fails: 'on-premises agent upgrade required'",
+    "answer": "Upgraded agent to 2.1.1.0. Tested password reset: 45s sync time"
+  },
+  {
+    "question": "GCP Cloud CDN cache hit ratio <40% for static site",
+    "answer": "Added cache-control: public, max-age=31536000. Set default TTL=1yr. Hit ratio: 94%"
+  },
+  {
+    "question": "Kubernetes node upgrade drains pods despite PDB",
+    "answer": "Set maxUnavailable=1. Added pre-stop hook for graceful shutdown. Zero service interruptions"
+  },
+  {
+    "question": "GitLab CI shared runners OOM during Java build. Memory: 4GB limit",
+    "answer": "Configured docker buildx with --memory=8g. Added swap file. Build success rate: 100%"
+  },
+  {
+    "question": "Cloudflare Pages build fails: 'ENOMEM during npm install'",
+    "answer": "Set NODE_OPTIONS=--max-old-space-size=4096. Used lightweight base image. Build time: 2m"
+  },
+  {
+    "question": "AWS DMS CDC latency >15m for PostgreSQL→Redshift",
+    "answer": "Increased LOB size. Set batchApplyEnabled=true. Latency reduced to <30s"
+  },
+  {
+    "question": "Azure Service Bus message duplication during auto-renew",
+    "answer": "Set AutoComplete=false. Implemented idempotent processing. Duplication rate: 0.001%"
+  },
+  {
+    "question": "GCP Cloud SQL MySQL 8.0 replica lag >10m under load",
+    "answer": "Upgraded to n2d-highmem-32. Set sync_binlog=1. Lag <2s at 5K TPS"
+  },
+  {
+    "question": "Kubernetes cluster-autoscaler fails to scale GPU nodes",
+    "answer": "Added GPU resource limits. Set expander=priority. Scale-out time: 3m for 10 nodes"
+  },
+  {
+    "question": "Terraform dynamic provider credentials expose secrets in CI logs",
+    "answer": "Migrated to OIDC with AWS AssumeRoleWithWebIdentity. Secrets zero exposure"
+  },
+  {
+    "question": "Istio circuit breaker trips for gRPC service. Error: 'RESOURCE_EXHAUSTED'",
+    "answer": "Set maxRequestsPerConnection=100. Added outlierDetection. Success rate: 99.95%"
+  },
+  {
+    "question": "Snowflake external table access to S3 fails: 'Storage integration not authorized'",
+    "answer": "Granted USAGE on integration. Added S3 bucket policy for snowflake role. Query success"
+  },
+  {
+    "question": "AWS AppSync GraphQL resolver timeout at 30s for Lambda",
+    "answer": "Optimized N+1 queries with BatchInvoke. Response time: 1.2s P99"
+  },
+  {
+    "question": "Azure Static Web Apps authentication fails for custom domain",
+    "answer": "Configured TXT record for domain verification. Set redirect URI in AAD. Login success"
+  },
+  {
+    "question": "GCP Pub/Sub ordering key not preserving sequence",
+    "answer": "Enabled exactly-once delivery. Set min_duration_per_lease_extension=10m. Ordering validated"
+  },
+  {
+    "question": "Kubernetes HPA ignores custom metric from Datadog",
+    "answer": "Fixed DatadogClusterAgent metrics provider. Set targetValue=50. Scaling accuracy: 100%"
+  },
+  {
+    "question": "GitHub Dependabot fails to update private registry npm packages",
+    "answer": "Added NPM_TOKEN secret. Configured .npmrc registry URL. Auto-update success"
+  },
+  {
+    "question": "Cloudflare Zero Trust tunnel blocks SSH access",
+    "answer": "Created application policy: allow ssh.domain.com with service principal. Access restored"
+  },
+  {
+    "question": "AWS Elastic Beanstalk deployment rolls back: 'ECS task failed ELB health checks'",
+    "answer": "Increased health check grace period to 600s. Added /health endpoint. Deployment success"
+  },
+  {
+    "question": "Azure Cosmos DB RU/s exhaustion during batch import",
+    "answer": "Enabled autoscale RU. Set bulk executor mode. Throughput: 50K RU/s sustained"
+  },
+  {
+    "question": "GCP Vertex AI custom model deployment fails: 'Prediction server did not respond'",
+    "answer": "Increased health check timeout. Added liveness probe. Deployment success rate: 100%"
+  },
+  {
+    "question": "Kubernetes Gateway API HTTPRoute not matching path prefix",
+    "answer": "Fixed pathMatch: Prefix. Validated with curl -H 'Host: service.domain.com'"
+  },
+  {
+    "question": "Terraform for_each causes plan diffs with dynamic secrets",
+    "answer": "Used terraform_data resource for indirection. Plan stability achieved"
+  },
+  {
+    "question": "Istio sidecar injection fails for Argo Rollouts",
+    "answer": "Added istio.io/rev label to rollout spec. Injected proxy verified"
+  },
+  {
+    "question": "Snowflake stored procedure JavaScript heap out of memory",
+    "answer": "Optimized with chunk processing. Increased warehouse size to X-Large. Runtime: 4m for 10M rows"
+  },
+  {
+    "question": "AWS CodeDeploy blue/green fails: 'ELB target group deregistration delay'",
+    "answer": "Set deregistration_delay.timeout_seconds=30. Added preStop hook. Cutover time: 45s"
+  },
+  {
+    "question": "Azure DevOps pipeline YAML multi-stage triggers not firing",
+    "answer": "Added dependsOn and trigger branches. Pipeline execution validated"
+  },
+  {
+    "question": "GCP BigQuery streaming insert quota exceeded: 'Exceeded rate limits'",
+    "answer": "Implemented batch processing with Cloud Functions. Throughput: 500K rows/min"
+  },
+  {
+    "question": "Kubernetes persistent volume reclaim policy blocks deletion",
+    "answer": "Changed from Retain to Delete. Added storage class annotation. Cleanup verified"
+  },
+  {
+    "question": "GitLab container registry cleanup policy not deleting old images",
+    "answer": "Set cleanup regex with keep_n=5. Added cron job. Storage reduced 70%"
+  },
+  {
+    "question": "Cloudflare Workers KV read latency >500ms in EU region",
+    "answer": "Enabled geo-replication. Added cache API. P95 latency: 32ms"
+  },
+  {
+    "question": "AWS Step Functions timeout waiting for Lambda callback token",
+    "answer": "Implemented activity heartbeats. Set timeout=1h. Workflow success rate: 99%"
+  },
+  {
+    "question": "Azure Machine Learning compute instance auto-stop not working",
+    "answer": "Fixed schedule with cron expression. Verified shutdown via activity log"
+  },
+  {
+    "question": "GCP Cloud Tasks HTTP target returns 429 Too Many Requests",
+    "answer": "Set maxConcurrentDispatches=100. Added retry config with backoff. Success rate: 100%"
+  },
+  {
+    "question": "Kubernetes NetworkPolicy blocks istio-proxy ready probe",
+    "answer": "Added egress rule for localhost:15020. Readiness checks passing"
+  },
+  {
+    "question": "Terraform dynamic block for security group rules causes cycle",
+    "answer": "Refactored with separate resource. Applied with -target. Cycle resolved"
+  },
+  {
+    "question": "Istio telemetry filter drops 20% of spans at 10K RPS",
+    "answer": "Tuned sampling rate to 5%. Added adaptive sampling. Data loss: <0.1%"
+  },
+  {
+    "question": "Snowflake data sharing consumer sees NULL values",
+    "answer": "Granted SELECT on underlying tables. Created secure view. Data consistency verified"
+  },
+  {
+    "question": "AWS CloudFormation stack update fails: 'Parameter validation failed'",
+    "answer": "Used ChangeSet with --no-fail-on-empty-changeset. Validated parameters with JSON schema"
+  },
+  {
+    "question": "Azure API Management developer portal custom domain HTTPS error",
+    "answer": "Uploaded correct PFX chain. Set hostname binding. SSL Labs rating: A+"
+  },
+  {
+    "question": "GCP IAP headers not reaching Cloud Run service",
+    "answer": "Configured X-Forwarded headers in IAP. Verified with logging middleware"
+  },
+  {
+    "question": "Kubernetes CronJob concurrency policy blocks overlapping runs",
+    "answer": "Set concurrencyPolicy=Forbid. Added job history limits. Schedule accuracy: 100%"
+  },
+  {
+    "question": "GitHub Codespaces timeout during large repo initialization",
+    "answer": "Increased disk size to 256GB. Used prebuilds. Startup time: 45s"
+  },
+  {
+    "question": "Cloudflare Email Routing fails SPF check for GSuite",
+    "answer": "Added include:_spf.google.com ~all. Validated with MXToolbox"
+  },
+  {
+    "question": "AWS RDS PostgreSQL major upgrade (13→14) fails: 'precheck extension incompatibility'",
+    "answer": "Updated pglogical to v3.0. Ran pg_upgrade with --check. Upgrade time: 22m"
+  },
+  {
+    "question": "Azure Synapse dedicated SQL pool query performance degraded after scale-down",
+    "answer": "Created statistics on key columns. Added columnstore index. Runtime restored"
+  },
+  {
+    "question": "GCP Cloud Composer Airflow DAGs stuck in queued state",
+    "answer": "Scaled Celery workers to 12. Set parallelism=32. Scheduler throughput: 50 DAGs/min"
+  },
+  {
+    "question": "Kubernetes topologySpreadConstraints cause unbalanced scheduling",
+    "answer": "Set maxSkew=1. Added whenUnsatisfiable=ScheduleAnyway. Node distribution: 98% balanced"
+  },
+  {
+    "question": "Terraform cloud-agnostic module breaks on Azure resource names",
+    "answer": "Used regex to replace invalid chars: replace(lower(var.name), '/[^a-z0-9]/', '')"
+  },
+  {
+    "question": "Istio ingress gateway 502 errors during canary rollout",
+    "answer": "Set retries.attempts=3 with perTryTimeout=2s. Success rate: 99.99%"
+  },
+  {
+    "question": "Snowflake task tree dependency deadlock",
+    "answer": "Created root-level scheduler task. Used SYSTEM$SET_RETURN_VALUE. Execution order validated"
+  },
+  {
+    "question": "AWS Control Tower account enrollment fails: 'OU cannot be found'",
+    "answer": "Registered OU in OrganizationRegistry. Enrolled 50 accounts in batch"
+  },
+  {
+    "question": "Azure Bicep deployment: Key Vault secret not available at deployment time",
+    "answer": "Used deployment scripts to retrieve secrets. Set dependsOn correctly"
+  },
+  {
+    "question": "GCP Cloud Scheduler HTTP job fails: 'PERMISSION_DENIED' for Cloud Function",
+    "answer": "Added cloudfunctions.functions.invoke permission. Set OIDC token authentication"
+  },
+  {
+    "question": "Kubernetes ephemeral storage eviction: 'Pod ephemeral local storage usage exceeds limit'",
+    "answer": "Set emptyDir sizeLimit. Added tmp volume cleanup initContainer. No evictions in 30d"
+  },
+  {
+    "question": "GitHub Advanced Security code scanning false positives for Express.js",
+    "answer": "Created custom CodeQL query pack. Suppressed known false positives. Precision: 95%"
+  },
+  {
+    "question": "Cloudflare R2 bucket CORS configuration not applied",
+    "answer": "Set AllowedOrigins=['*'] with PUT/POST methods. Validated with curl -H 'Origin: test.com'"
+  },
+  {
+    "question": "AWS X-Ray trace not complete for Lambda→SQS→Lambda chain",
+    "answer": "Added X-Amzn-Trace-Id propagation. Verified segment linkage in console"
+  },
+  {
+    "question": "Azure Chaos Studio experiment kills wrong VM resource",
+    "answer": "Added resource group scope. Tagged targets explicitly. Tested with dry-run"
+  },
+  {
+    "question": "GCP Cloud Identity-Aware Proxy blocks health check probes",
+    "answer": "Added /healthz to bypass auth. Set allow_unauthenticated: true for path"
+  },
+  {
+    "question": "Kubernetes admission webhook times out during cluster upgrades",
+    "answer": "Set failurePolicy=Ignore. Added timeoutSeconds=5. Upgrade success rate: 100%"
+  },
+  {
+    "question": "Terraform AWS provider update breaks security_group_rule with self reference",
+    "answer": "Migrated to security_group.rules[] syntax. State migration with terraform state mv"
+  },
+  {
+    "question": "Istio WasmPlugin causes 40% CPU increase in envoy",
+    "answer": "Optimized WASM bytecode. Set phase=STATS. Overhead reduced to 5%"
+  },
+  {
+    "question": "Snowflake materialized view refresh fails: 'Stream has been modified'",
+    "answer": "Recreated stream with append_only=true. Refresh time: 8m for 1B rows"
+  },
+  {
+    "question": "AWS Backup restore fails: 'Snapshot not found' for deleted RDS instance",
+    "answer": "Used cross-account snapshot sharing. Restored to new VPC. RTO: 35m"
+  }
+]
